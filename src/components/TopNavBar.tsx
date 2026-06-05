@@ -80,9 +80,9 @@ export default function TopNavBar() {
         <div className="flex justify-between items-center px-4 sm:px-6 md:px-16 h-20 max-w-[1440px] mx-auto w-full">
           <Link
             href="/"
-            className="font-headline-md text-lg sm:text-xl md:text-3xl font-bold text-on-surface tracking-tighter hover:text-primary-fixed-dim transition-colors whitespace-nowrap"
+            className="font-headline-md text-lg sm:text-xl md:text-3xl font-bold text-on-surface hover:text-primary-fixed-dim transition-colors whitespace-nowrap"
           >
-            TECH_EDITION
+            Tech Edition
           </Link>
 
           {/* Desktop nav links */}
@@ -144,9 +144,9 @@ export default function TopNavBar() {
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="font-headline-md text-lg sm:text-xl font-bold text-on-surface tracking-tighter hover:text-primary-fixed-dim transition-colors whitespace-nowrap"
+            className="font-headline-md text-lg sm:text-xl font-bold text-on-surface hover:text-primary-fixed-dim transition-colors whitespace-nowrap"
           >
-            TECH_EDITION
+            Tech Edition
           </Link>
 
           <div className="flex items-center space-x-1 sm:space-x-2 flex-shrink-0">

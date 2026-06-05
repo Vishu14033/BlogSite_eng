@@ -18,7 +18,7 @@ export default function PortableTextContent({ value }: PortableTextContentProps)
               <img
                 src={imageUrl}
                 alt={value.alt || "CMS Image"}
-                className="w-full grayscale hover:grayscale-0 transition-all duration-500 aspect-video object-cover"
+                className="w-full transition-all duration-500 aspect-video object-cover"
               />
             </div>
             {value.alt && (
@@ -59,7 +59,7 @@ export default function PortableTextContent({ value }: PortableTextContentProps)
     },
     block: {
       h1: ({ children }: any) => (
-        <h1 className="font-headline-lg text-3xl md:text-4xl text-on-surface mt-12 mb-6 tracking-tight">
+        <h1 className="font-sans font-bold text-3xl md:text-[36px] text-on-surface mt-14 mb-5 tracking-tight leading-tight">
           {children}
         </h1>
       ),
@@ -69,7 +69,7 @@ export default function PortableTextContent({ value }: PortableTextContentProps)
         return (
           <h2
             id={id}
-            className="font-headline-md text-2xl md:text-3xl text-primary-fixed-dim mt-16 mb-8 border-b border-outline-variant pb-4 uppercase scroll-mt-32"
+            className="font-sans font-bold text-2xl md:text-[30px] text-on-surface mt-12 mb-4 tracking-tight leading-snug scroll-mt-32"
           >
             {children}
           </h2>
@@ -81,36 +81,36 @@ export default function PortableTextContent({ value }: PortableTextContentProps)
         return (
           <h3
             id={id}
-            className="font-headline-md text-xl md:text-2xl text-on-surface mt-12 mb-6 uppercase scroll-mt-32"
+            className="font-sans font-semibold text-xl md:text-[24px] text-on-surface mt-10 mb-3 tracking-tight leading-snug scroll-mt-32"
           >
             {children}
           </h3>
         );
       },
       h4: ({ children }: any) => (
-        <h4 className="font-headline-md text-lg text-on-surface mt-8 mb-4 uppercase">
+        <h4 className="font-sans font-semibold text-lg md:text-[20px] text-on-surface mt-8 mb-2 tracking-tight leading-snug">
           {children}
         </h4>
       ),
       blockquote: ({ children }: any) => (
-        <blockquote className="border-l-4 border-secondary pl-8 py-4 my-12 bg-surface-container-low italic text-on-surface leading-relaxed">
+        <blockquote className="border-l-3 border-on-surface dark:border-primary-fixed-dim pl-6 py-1 my-8 font-serif-medium italic text-lg md:text-[22px] text-on-surface-variant/90 leading-relaxed font-normal">
           {children}
         </blockquote>
       ),
       normal: ({ children }: any) => (
-        <p className="mb-8 leading-relaxed font-body-md text-on-surface-variant">
+        <p className="mb-6 font-serif-medium text-[17px] md:text-[20px] leading-[1.8] text-on-surface/90 font-normal tracking-[-0.003em]">
           {children}
         </p>
       ),
     },
     list: {
       bullet: ({ children }: any) => (
-        <ul className="list-disc pl-6 mb-8 space-y-2 text-on-surface-variant font-body-md">
+        <ul className="list-disc pl-6 mb-6 space-y-3 font-serif-medium text-[17px] md:text-[20px] leading-[1.8] text-on-surface/90">
           {children}
         </ul>
       ),
       number: ({ children }: any) => (
-        <ol className="list-decimal pl-6 mb-8 space-y-2 text-on-surface-variant font-body-md">
+        <ol className="list-decimal pl-6 mb-6 space-y-3 font-serif-medium text-[17px] md:text-[20px] leading-[1.8] text-on-surface/90">
           {children}
         </ol>
       ),

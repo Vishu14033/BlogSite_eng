@@ -107,9 +107,8 @@ export default function Homepage() {
               System Update 2024.04
             </span>
           </div>
-          <h1 className="font-display-xl text-[36px] md:text-[60px] text-on-surface uppercase mb-6 leading-none tracking-tighter">
-            Where Code <br />
-            <span className="text-primary-fixed-dim">Meets Culture</span>
+          <h1 className="font-headline-lg text-[36px] md:text-[56px] text-on-surface normal-case font-bold mb-6 leading-tight tracking-tight">
+            Where Code <span className="text-primary-fixed-dim">Meets Culture</span>
           </h1>
           <p className="font-body-lg text-base md:text-lg text-on-surface-variant mb-8 max-w-2xl mx-auto leading-relaxed">
             Deep dives into the technical architecture of the modern web, the philosophy of systems programming, and the cultural impact of high-stakes engineering.
@@ -151,24 +150,23 @@ export default function Homepage() {
       {/* Featured Post */}
       <section className="max-w-[1440px] mx-auto my-16 px-6 md:px-16">
         <div className="group relative grid grid-cols-12 gap-0 border border-outline-variant overflow-hidden h-auto lg:h-[380px]">
-          <div className="col-span-12 lg:col-span-7 relative overflow-hidden h-[240px] lg:h-full">
+          <div className="col-span-12 lg:col-span-7 relative overflow-hidden aspect-video lg:aspect-auto lg:h-full bg-surface-container-low">
             <img
-              className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+              className="w-full h-full object-cover transition-all duration-700 scale-105 group-hover:scale-100"
               alt={featuredTitle}
               src={featuredImage}
             />
-            <div className="absolute inset-0 bg-primary-fixed-dim/10 mix-blend-overlay"></div>
           </div>
-          <div className="col-span-12 lg:col-span-5 p-6 md:p-8 flex flex-col justify-center bg-surface-container text-left h-full">
-            <div className="mb-4 flex items-center gap-4">
+          <div className="col-span-12 lg:col-span-5 p-5 md:p-8 flex flex-col justify-center bg-surface-container text-left h-full">
+            <div className="mb-2.5 md:mb-4 flex items-center gap-4">
               <span className="font-label-mono text-xs text-primary-fixed-dim uppercase">Featured Article</span>
               <span className="w-12 h-[1px] bg-outline-variant"></span>
               <span className="font-label-mono text-xs text-on-surface-variant">{featuredDate}</span>
             </div>
-            <h2 className="font-headline-lg text-xl md:text-3xl text-on-surface mb-4 uppercase leading-tight">
+            <h2 className="font-headline-lg text-xl md:text-3xl text-on-surface mb-2 md:mb-4 normal-case tracking-tight leading-snug">
               {featuredTitle}
             </h2>
-            <p className="font-body-md text-sm text-on-surface-variant mb-6 leading-relaxed">
+            <p className="font-body-md text-sm text-on-surface-variant/90 mb-4 md:mb-6 leading-relaxed font-serif-medium">
               {featuredExcerpt}
             </p>
             <div className="mt-auto">
@@ -191,7 +189,7 @@ export default function Homepage() {
         <div className="flex items-end justify-between mb-10 text-left">
           <div>
             <h3 className="font-label-mono text-xs text-primary-fixed-dim uppercase mb-2 tracking-widest">Latest Posts</h3>
-            <h2 className="font-headline-md text-xl md:text-2xl text-on-surface uppercase">Recent Dispatches</h2>
+            <h2 className="font-headline-md text-xl md:text-2xl text-on-surface normal-case tracking-tight">Recent Dispatches</h2>
           </div>
           <Link
             href="/articles"
@@ -205,7 +203,7 @@ export default function Homepage() {
             <div key={art.title} className="flex flex-col border border-outline-variant group">
               <div className="aspect-video relative overflow-hidden">
                 <img
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                  className="w-full h-full object-cover transition-all duration-500"
                   alt={art.title}
                   src={art.image}
                 />
@@ -216,11 +214,11 @@ export default function Homepage() {
               <div className="p-6 border-t border-outline-variant bg-surface-container-low flex-grow text-left">
                 <Link
                   href={`/articles/${art.slug}`}
-                  className="font-headline-md text-lg text-on-surface mb-3 uppercase block group-hover:text-primary-fixed-dim transition-colors"
+                  className="font-sans font-bold text-base md:text-lg text-on-surface mb-3 normal-case block group-hover:text-primary-fixed-dim transition-colors leading-snug"
                 >
                   {art.title}
                 </Link>
-                <p className="font-body-md text-xs text-on-surface-variant line-clamp-3 leading-relaxed">
+                <p className="font-body-md text-xs text-on-surface-variant line-clamp-3 leading-relaxed font-serif-medium">
                   {art.description}
                 </p>
               </div>
@@ -244,10 +242,10 @@ export default function Homepage() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-16 relative z-10">
           <div className="grid grid-cols-12 gap-gutter items-center">
             <div className="col-span-12 lg:col-span-6 text-left">
-              <h2 className="font-headline-lg text-2xl md:text-[48px] text-on-surface uppercase mb-6 leading-none">
-                Join the <br /> <span className="text-secondary">Technical Inner Circle</span>
+              <h2 className="font-headline-lg text-2xl md:text-[40px] text-on-surface normal-case mb-6 tracking-tight leading-tight">
+                Join the <span className="text-primary-fixed-dim font-bold">Technical Inner Circle</span>
               </h2>
-              <p className="font-body-lg text-lg text-on-surface-variant mb-0 lg:max-w-md leading-relaxed">
+              <p className="font-sans text-base md:text-lg text-on-surface-variant mb-0 lg:max-w-md leading-relaxed font-serif-medium">
                 No fluff, no marketing speak. Just pure engineering insights delivered to your terminal—err, inbox—every Tuesday.
               </p>
             </div>

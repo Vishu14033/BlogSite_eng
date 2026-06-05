@@ -193,14 +193,15 @@
   --spacing-max-width: 1440px;
 
   --font-label-mono: "IBM Plex Mono", monospace;
-  --font-headline-lg: "Syne", sans-serif;
-  --font-body-lg: "DM Sans", sans-serif;
+  --font-headline-lg: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-body-lg: "Inter", system-ui, sans-serif;
   --font-code-block: "JetBrains Mono", monospace;
-  --font-headline-lg-mobile: "Syne", sans-serif;
-  --font-display-xl: "Syne", sans-serif;
-  --font-headline-md: "Syne", sans-serif;
-  --font-body-md: "DM Sans", sans-serif;
-  --font-display-xl-mobile: "Syne", sans-serif;
+  --font-headline-lg-mobile: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display-xl: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-headline-md: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-body-md: "Inter", system-ui, sans-serif;
+  --font-display-xl-mobile: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif-medium: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
 body {

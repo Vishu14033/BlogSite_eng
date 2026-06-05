@@ -196,7 +196,7 @@ function SearchContent() {
               >
                 <div className="md:w-40 h-28 flex-shrink-0 border border-outline-variant overflow-hidden relative">
                   <img
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                    className="w-full h-full object-cover transition-all duration-500"
                     alt={art.title}
                     src={art.image}
                   />

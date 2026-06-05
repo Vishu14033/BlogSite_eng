@@ -175,68 +175,16 @@ export default function ArticlePost() {
     ? urlForImage(post.mainImage).url() 
     : "https://lh3.googleusercontent.com/aida-public/AB6AXuBX1WvSAGe5JyUFIhFoAjjjw68qDNsUiiqanMfLBNH6v-U-euWGriHQBCrDk7GU9FXOOniddc3D-HiyoVbrRP_7ApVJ86mM3ERDc66Rq4IjgA22IiUn4DRwT8gmkiWkEgowcDofjlpFqMz9efZqwglBk5tifJ2HHfj5I1RXgLvtwQRCBvy4YriguLvCntvUH-Z7wtuTx6MrtapPqy4fI55dJg3cKTLR1atxWdI_2uJ99_cdYYeLQJqXX8ggKMhhAasHSmEUp18XA6uN";
 
-  return (
-    <main className="mt-20">
-      {/* Hero Section */}
-      <header className="relative h-[420px] min-h-[320px] flex items-end overflow-hidden border-b border-outline-variant">
-        <div className="absolute inset-0 z-0">
-          <img
-            className="w-full h-full object-cover grayscale opacity-40"
-            alt="Servers backdrop neon design art"
-            src={headerImageUrl}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
-        </div>
-        <div className="relative z-10 max-w-[1440px] mx-auto w-full px-6 md:px-16 pb-10">
-          {/* Breadcrumbs */}
-          <nav className="mb-6 flex gap-2 font-label-mono text-sm text-on-surface-variant">
-            <Link href="/" className="hover:text-primary-fixed-dim">Home</Link>
-            <span>/</span>
-            <Link href="/articles" className="hover:text-primary-fixed-dim">{categoryLabel}</Link>
-            <span>/</span>
-            <span className="text-primary-fixed-dim truncate max-w-[150px] sm:max-w-none">
-              {title}
-            </span>
-          </nav>
-          <h1 className="font-display-xl text-2xl sm:text-3xl md:text-[50px] max-w-4xl tracking-tight leading-none text-on-surface mb-6">
-            {title}
-          </h1>
-          {/* Author Meta */}
-          <div className="flex flex-wrap items-center gap-6 border-t border-outline-variant pt-6">
-            <div className="flex items-center gap-3">
-              <img
-                className="w-10 h-10 rounded-lg border border-outline-variant object-cover grayscale"
-                alt={`Portrait of ${authorName}`}
-                src={authorImage}
-              />
-              <div>
-                <p className="font-label-mono text-xs text-on-surface text-left">By {authorName}</p>
-                <p className="text-[10px] text-on-surface-variant font-label-mono text-left">{authorRole}</p>
-              </div>
-            </div>
-            <div className="h-6 w-[1px] bg-outline-variant hidden md:block"></div>
-            <div className="font-label-mono text-xs text-on-surface-variant">
-              {publishedDate} • {readTimeVal}
-            </div>
-            <div className="ml-auto flex gap-4">
-              <button className="w-8 h-8 flex items-center justify-center border border-outline-variant hover:bg-primary-fixed-dim hover:text-black transition-all">
-                <span className="material-symbols-outlined text-xs">share</span>
-              </button>
-              <button className="w-8 h-8 flex items-center justify-center border border-outline-variant hover:bg-primary-fixed-dim hover:text-black transition-all">
-                <span className="material-symbols-outlined text-xs">bookmark</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
+  const excerptVal = post ? post.excerpt : "Learn the intricate patterns behind virtualization and memoization used in modern data-heavy dashboards.";
 
-      {/* Article Content */}
-      <div className="max-w-[1440px] mx-auto px-6 md:px-16 py-12 grid grid-cols-12 gap-gutter relative">
-        {/* Sticky Sidebar (TOC) */}
-        <aside className="col-span-3 hidden lg:block sticky top-32 self-start">
-          <div className="border-l border-outline-variant pl-4 py-2">
-            <p className="font-label-mono text-sm text-primary-fixed-dim mb-6 tracking-widest text-left">CONTENTS</p>
-            <ul className="space-y-4 font-label-mono text-[13px] text-left">
+  return (
+    <main className="mt-28 w-full bg-background min-h-screen">
+      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 w-full relative block 2xl:grid 2xl:grid-cols-12 2xl:gap-8">
+        {/* Dynamic Floating Table of Contents (2xl Screens Only) */}
+        <aside className="col-span-3 hidden 2xl:block sticky top-48 self-start">
+          <div className="border-l border-outline-variant/60 pl-4 py-2 text-left">
+            <p className="font-label-mono text-xs text-primary-fixed-dim mb-4 tracking-widest">CONTENTS</p>
+            <ul className="space-y-3 font-label-mono text-xs">
               {tocItems.map((item) => (
                 <li key={item.id}>
                   <a
@@ -259,37 +207,121 @@ export default function ArticlePost() {
           </div>
         </aside>
 
-        {/* Body Text */}
-        <article className="col-span-12 lg:col-span-7 prose dark:prose-invert max-w-none text-on-surface text-left">
+        {/* Main Centered Article Container */}
+        <div className="col-span-12 2xl:col-span-9 max-w-[700px] mx-auto w-full flex flex-col">
+        {/* Breadcrumbs */}
+        <nav className="mb-6 flex gap-2 font-label-mono text-xs text-on-surface-variant text-left">
+          <Link href="/" className="hover:text-primary-fixed-dim">Home</Link>
+          <span>/</span>
+          <Link href="/articles" className="hover:text-primary-fixed-dim">{categoryLabel}</Link>
+          <span>/</span>
+          <span className="text-on-surface-variant truncate max-w-[150px] sm:max-w-none">
+            {title}
+          </span>
+        </nav>
+
+        {/* Title */}
+        <h1 className="font-serif-medium font-bold text-3xl sm:text-4xl md:text-[44px] tracking-tight leading-[1.15] text-on-surface mb-3 text-left">
+          {title}
+        </h1>
+
+        {/* Excerpt / Subtitle */}
+        <p className="font-serif-medium text-lg md:text-[21px] text-on-surface-variant/90 leading-relaxed mb-6 font-normal text-left">
+          {excerptVal}
+        </p>
+
+        {/* Medium-style Author Meta & Share Row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 my-4 border-t border-b border-outline-variant/50">
+          <div className="flex items-center gap-4">
+            <img
+              className="w-11 h-11 rounded-full object-cover border border-outline-variant/60"
+              alt={`Portrait of ${authorName}`}
+              src={authorImage}
+            />
+            <div className="flex flex-col text-left">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="font-sans text-sm font-medium text-on-surface hover:underline cursor-pointer">{authorName}</span>
+                <span className="text-on-surface-variant text-xs">•</span>
+                <button className="text-primary-fixed-dim hover:text-primary text-xs font-semibold hover:underline">Follow</button>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-on-surface-variant font-label-mono">
+                <span>{readTimeVal}</span>
+                <span className="text-[10px]">•</span>
+                <span>{publishedDate}</span>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 sm:ml-auto border-t border-outline-variant/30 pt-3 sm:pt-0 sm:border-t-0 justify-between sm:justify-start w-full sm:w-auto">
+            <div className="flex sm:hidden items-center gap-4 text-on-surface-variant">
+              <button className="flex items-center gap-1.5 text-sm font-medium hover:text-on-surface transition-colors cursor-pointer">
+                <span className="material-symbols-outlined text-lg">thumb_up</span>
+                <span className="font-sans text-xs">1.2k</span>
+              </button>
+              <button className="flex items-center gap-1.5 text-sm font-medium hover:text-on-surface transition-colors cursor-pointer">
+                <span className="material-symbols-outlined text-lg">chat_bubble</span>
+                <span className="font-sans text-xs">42</span>
+              </button>
+            </div>
+            <div className="flex items-center gap-2 ml-auto sm:ml-0">
+              <button className="p-2 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" title="Share">
+                <span className="material-symbols-outlined text-lg">share</span>
+              </button>
+              <button className="p-2 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" title="Bookmark">
+                <span className="material-symbols-outlined text-lg">bookmark</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Featured Main Image */}
+        <figure className="mb-10 w-full">
+          <img
+            className="w-full object-cover aspect-video rounded-sm border border-outline-variant/60 transition-all duration-500"
+            alt={title}
+            src={headerImageUrl}
+          />
+          {post && post.mainImage?.alt ? (
+            <figcaption className="mt-3 text-center text-xs text-on-surface-variant italic font-serif-medium">
+              {post.mainImage.alt}
+            </figcaption>
+          ) : (
+            <figcaption className="mt-3 text-center text-xs text-on-surface-variant italic font-serif-medium">
+              Featured visualization for: {title}
+            </figcaption>
+          )}
+        </figure>
+
+        {/* Article Content */}
+        <article className="prose dark:prose-invert max-w-none text-on-surface text-left">
           {post ? (
             <PortableTextContent value={post.body} />
           ) : (
             // Mockup content block if Sanity database is empty
             <>
               <section id="introduction" className="scroll-mt-32">
-                <h2 className="font-headline-md text-2xl md:text-3xl text-primary-fixed-dim mt-0 mb-8 border-b border-outline-variant pb-4 uppercase">
+                <h2 className="font-sans font-bold text-2xl md:text-[30px] text-on-surface mt-10 mb-4 tracking-tight leading-snug">
                   01. The Evolution of String Manipulation
                 </h2>
-                <p className="font-body-lg text-lg text-on-surface-variant mb-8 leading-relaxed">
+                <p className="mb-6 font-serif-medium text-[17px] md:text-[20px] leading-[1.8] text-on-surface/90 font-normal tracking-[-0.003em]">
                   TypeScript 4.1 introduced a feature that fundamentally changed how we handle string types in the ecosystem. Template literal types allow us to build complex, dynamic string definitions that mirror the flexibility of JavaScript's template strings, but at the type level.
                 </p>
-                <p className="mb-8 leading-relaxed">
+                <p className="mb-6 font-serif-medium text-[17px] md:text-[20px] leading-[1.8] text-on-surface/90 font-normal tracking-[-0.003em]">
                   Consider the case where we need to generate CSS class names based on a component Prop. Historically, we might have used union types, but with{" "}
-                  <code className="font-code-block px-2 py-0.5 bg-surface-container-high rounded text-primary-fixed-dim text-sm">
+                  <code className="font-mono bg-surface-container-high px-1.5 py-0.5 rounded text-[0.85em] text-primary-fixed-dim">
                     Template Literal Types
                   </code>
                   , we can automate the generation of thousands of combinations with just a few lines of code.
                 </p>
 
                 {/* Code Block */}
-                <div className="mb-12 border border-outline-variant bg-[var(--code-block-bg)] overflow-hidden">
+                <div className="mb-10 border border-outline-variant bg-[var(--code-block-bg)] overflow-hidden font-sans">
                   <div className="flex items-center gap-2 px-4 py-2 border-b border-outline-variant bg-surface-container">
-                    <div className="code-header-dot bg-[#FF5F56]"></div>
-                    <div className="code-header-dot bg-[#FFBD2E]"></div>
-                    <div className="code-header-dot bg-[#27C93F]"></div>
+                    <div className="code-header-dot bg-[#FF5F56] rounded-full"></div>
+                    <div className="code-header-dot bg-[#FFBD2E] rounded-full"></div>
+                    <div className="code-header-dot bg-[#27C93F] rounded-full"></div>
                     <span className="ml-4 font-label-mono text-xs text-on-surface-variant">types.ts</span>
                   </div>
-                  <pre className="p-6 font-code-block text-sm overflow-x-auto">
+                  <pre className="p-6 font-code-block text-sm overflow-x-auto text-on-surface whitespace-pre">
                     <code className="text-secondary">type</code>{" "}
                     <span className="text-primary-fixed-dim">Color</span> = "primary" | "secondary";
                     <br />
@@ -311,53 +343,53 @@ export default function ArticlePost() {
               </section>
 
               <section id="syntax" className="scroll-mt-32">
-                <h2 className="font-headline-md text-2xl md:text-3xl text-primary-fixed-dim mt-16 mb-8 border-b border-outline-variant pb-4 uppercase">
+                <h2 className="font-sans font-bold text-2xl md:text-[30px] text-on-surface mt-12 mb-4 tracking-tight leading-snug">
                   02. Recursive Mapping with Template Literals
                 </h2>
-                <p className="mb-8 leading-relaxed">
+                <p className="mb-6 font-serif-medium text-[17px] md:text-[20px] leading-[1.8] text-on-surface/90 font-normal tracking-[-0.003em]">
                   Where this becomes truly powerful is when combined with recursive types. We can parse strings, extract substrings, and transform them into new formats entirely within the compiler.
                 </p>
-                <blockquote className="border-l-4 border-secondary pl-8 py-4 my-12 bg-surface-container-low italic text-on-surface leading-relaxed">
+                <blockquote className="border-l-3 border-on-surface dark:border-primary-fixed-dim pl-6 py-1 my-8 font-serif-medium italic text-lg md:text-[22px] text-on-surface-variant/90 leading-relaxed font-normal">
                   "Template literal types are not just for strings—they are the bridge between the dynamic nature of JavaScript execution and the rigid safety of a static type system."
                 </blockquote>
               </section>
 
               <section id="mapping" className="scroll-mt-32">
-                <h2 className="font-headline-md text-2xl md:text-3xl text-primary-fixed-dim mt-16 mb-8 border-b border-outline-variant pb-4 uppercase">
+                <h2 className="font-sans font-bold text-2xl md:text-[30px] text-on-surface mt-12 mb-4 tracking-tight leading-snug">
                   03. Visualizing Type Intersections
                 </h2>
-                <figure className="my-12">
-                  <div className="border border-outline-variant p-2">
+                <figure className="my-10 w-full">
+                  <div className="border border-outline-variant p-2 bg-surface-container-low">
                     <img
-                      className="w-full grayscale hover:grayscale-0 transition-all duration-500 aspect-video object-cover"
+                      className="w-full transition-all duration-500 aspect-video object-cover"
                       alt="Type mapping structural art design"
                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVInmatms6x_7YNc2hz2ssxfdhg8HfS6JCdmrArMc-uicjnlWY4YlPdSkv84LdXrPFuLseLO0HbgvHz_hiPo3AgOoukKSTvQz4U5XvhDJtY3ucKhki--5dggy-UYUQtEZeJ13p0JKdnotC2oCeZYBxVhzoDEWjprCNsgjLiUCbMXDo8jqLvZPBxBnSwqRSDRyqTstArj2_U6Fam2cdWyY8yQlXPGQXEAJ5aIzH4m6vjA3Vc2LcNN-y6X7JpdC7US2RQyRyz-FSm-zk"
                     />
                   </div>
-                  <figcaption className="mt-4 font-label-mono text-xs text-on-surface-variant text-center">
+                  <figcaption className="mt-3 font-serif-medium text-xs text-on-surface-variant text-center italic">
                     Fig 1: Visualizing type intersection mapping in complex systems.
                   </figcaption>
                 </figure>
-                <p className="mb-8 leading-relaxed">
+                <p className="mb-6 font-serif-medium text-[17px] md:text-[20px] leading-[1.8] text-on-surface/90 font-normal tracking-[-0.003em]">
                   Let's look at a more complex example where we transform{" "}
-                  <code className="font-code-block px-2 py-0.5 bg-surface-container-high rounded text-primary-fixed-dim text-sm">
+                  <code className="font-mono bg-surface-container-high px-1.5 py-0.5 rounded text-[0.85em] text-primary-fixed-dim">
                     snake_case
                   </code>{" "}
                   keys to{" "}
-                  <code className="font-code-block px-2 py-0.5 bg-surface-container-high rounded text-primary-fixed-dim text-sm">
+                  <code className="font-mono bg-surface-container-high px-1.5 py-0.5 rounded text-[0.85em] text-primary-fixed-dim">
                     camelCase
                   </code>
                   . This is a common requirement when interacting with APIs that follow different naming conventions than your frontend codebase.
                 </p>
 
-                <div className="mb-12 border border-outline-variant bg-[var(--code-block-bg)] overflow-hidden">
+                <div className="mb-10 border border-outline-variant bg-[var(--code-block-bg)] overflow-hidden font-sans">
                   <div className="flex items-center gap-2 px-4 py-2 border-b border-outline-variant bg-surface-container">
-                    <div className="code-header-dot bg-[#FF5F56]"></div>
-                    <div className="code-header-dot bg-[#FFBD2E]"></div>
-                    <div className="code-header-dot bg-[#27C93F]"></div>
+                    <div className="code-header-dot bg-[#FF5F56] rounded-full"></div>
+                    <div className="code-header-dot bg-[#FFBD2E] rounded-full"></div>
+                    <div className="code-header-dot bg-[#27C93F] rounded-full"></div>
                     <span className="ml-4 font-label-mono text-xs text-on-surface-variant">mapper.ts</span>
                   </div>
-                  <pre className="p-6 font-code-block text-sm overflow-x-auto">
+                  <pre className="p-6 font-code-block text-sm overflow-x-auto text-on-surface whitespace-pre">
                     <code className="text-secondary">type</code>{" "}
                     <span className="text-primary-fixed-dim">SnakeToCamel</span>&lt;S{" "}
                     <code className="text-secondary">extends</code> string&gt; =
@@ -372,173 +404,187 @@ export default function ArticlePost() {
               </section>
 
               <section id="realworld" className="scroll-mt-32">
-                <h2 className="font-headline-md text-2xl md:text-3xl text-primary-fixed-dim mt-16 mb-8 border-b border-outline-variant pb-4 uppercase">
+                <h2 className="font-sans font-bold text-2xl md:text-[30px] text-on-surface mt-12 mb-4 tracking-tight leading-snug">
                   04. Real-world Integration Patterns
                 </h2>
-                <p className="mb-8 leading-relaxed">
+                <p className="mb-6 font-serif-medium text-[17px] md:text-[20px] leading-[1.8] text-on-surface/90 font-normal tracking-[-0.003em]">
                   In real enterprise codebases, we combine these type mapping abstractions with API utilities, ORM models, and event bus systems to completely automate naming conversions at compile time, eliminating a massive source of subtle runtime bugs.
                 </p>
               </section>
 
               <section id="performance" className="scroll-mt-32">
-                <h2 className="font-headline-md text-2xl md:text-3xl text-primary-fixed-dim mt-16 mb-8 border-b border-outline-variant pb-4 uppercase">
+                <h2 className="font-sans font-bold text-2xl md:text-[30px] text-on-surface mt-12 mb-4 tracking-tight leading-snug">
                   05. Performance Impact and Deep Type Limits
                 </h2>
-                <p className="mb-8 leading-relaxed">
+                <p className="mb-6 font-serif-medium text-[17px] md:text-[20px] leading-[1.8] text-on-surface/90 font-normal tracking-[-0.003em]">
                   Recursive type parsing in TypeScript can hit compiler recursion limits (currently around 50 iterations). We'll discuss optimal patterns for tail-call recursion optimization to ensure your complex types don't slow down dev server compile speeds.
                 </p>
               </section>
 
               <section id="conclusion" className="scroll-mt-32">
-                <h2 className="font-headline-md text-2xl md:text-3xl text-primary-fixed-dim mt-16 mb-8 border-b border-outline-variant pb-4 uppercase">
+                <h2 className="font-sans font-bold text-2xl md:text-[30px] text-on-surface mt-12 mb-4 tracking-tight leading-snug">
                   06. Synthesizing Type Safety
                 </h2>
-                <p className="mb-8 leading-relaxed">
+                <p className="mb-6 font-serif-medium text-[17px] md:text-[20px] leading-[1.8] text-on-surface/90 font-normal tracking-[-0.003em]">
                   By combining Template Literal Types and Tail Call Optimization, engineers can create bulletproof, automated mappings that ensure system boundaries are perfectly validated without manual maintenance.
                 </p>
               </section>
             </>
           )}
 
-          {/* Footer Tag List */}
-          <div className="mt-12 pt-6 border-t border-outline-variant">
-            <div className="flex flex-wrap gap-3 items-center">
-              <span className="font-label-mono text-xs text-on-surface-variant mr-4">TAGS:</span>
+          {/* Footer Tags Section */}
+          <div className="mt-12 pt-8 border-t border-outline-variant/50">
+            <div className="flex flex-wrap gap-2.5 items-center">
+              <span className="font-sans text-xs font-semibold text-on-surface-variant mr-3">TAGS:</span>
               {post && post.categories ? (
                 post.categories.map((cat: any) => (
                   <Link
                     key={cat.title}
                     href={`/search?q=${encodeURIComponent(cat.title)}`}
-                    className="font-label-mono text-xs px-3 py-1.5 border border-outline-variant hover:border-primary-fixed-dim hover:text-primary-fixed-dim transition-all"
+                    className="font-sans text-xs px-3 py-1.5 rounded-full border border-outline-variant hover:border-primary-fixed-dim hover:text-primary-fixed-dim transition-all"
                   >
-                    {cat.title.toUpperCase()}
+                    {cat.title}
                   </Link>
                 ))
               ) : (
-                ["TYPESCRIPT", "WEB_DEV", "ADVANCED", "SYSTEM_DESIGN"].map((tag) => (
+                ["TypeScript", "Web Dev", "Advanced", "System Design"].map((tag) => (
                   <Link
                     key={tag}
                     href={`/search?q=${encodeURIComponent(tag)}`}
-                    className="font-label-mono text-xs px-3 py-1.5 border border-outline-variant hover:border-primary-fixed-dim hover:text-primary-fixed-dim transition-all"
+                    className="font-sans text-xs px-3 py-1.5 rounded-full border border-outline-variant hover:border-primary-fixed-dim hover:text-primary-fixed-dim transition-all"
                   >
                     {tag}
                   </Link>
                 ))
               )}
             </div>
-            <div className="mt-8 flex items-center justify-between p-6 bg-surface-container-low border border-outline-variant">
-              <span className="font-headline-md text-base md:text-xl tracking-tight">Share this article</span>
-              <div className="flex gap-4">
-                <button className="flex items-center gap-2 font-label-mono text-xs px-4 py-2 bg-primary-fixed-dim text-black font-bold hover-lift transition-all cursor-pointer">
-                  TWITTER
-                </button>
-                <button className="flex items-center gap-2 font-label-mono text-xs px-4 py-2 border border-outline-variant hover:bg-surface-container transition-all cursor-pointer">
-                  COPY LINK
-                </button>
-              </div>
+          </div>
+
+          {/* Medium-style Claps, Comments & Share Bar */}
+          <div className="mt-8 flex items-center justify-between py-4 border-t border-b border-outline-variant/50">
+            <div className="flex items-center gap-5 text-on-surface-variant">
+              <button className="flex items-center gap-1.5 text-sm font-medium hover:text-on-surface transition-colors cursor-pointer">
+                <span className="material-symbols-outlined text-xl">thumb_up</span>
+                <span className="font-sans text-xs">1.2k</span>
+              </button>
+              <button className="flex items-center gap-1.5 text-sm font-medium hover:text-on-surface transition-colors cursor-pointer">
+                <span className="material-symbols-outlined text-xl">chat_bubble</span>
+                <span className="font-sans text-xs">42</span>
+              </button>
+            </div>
+            <div className="flex items-center gap-3">
+              <button className="p-1.5 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" title="Share">
+                <span className="material-symbols-outlined text-xl">share</span>
+              </button>
+              <button className="p-1.5 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" title="Bookmark">
+                <span className="material-symbols-outlined text-xl">bookmark</span>
+              </button>
             </div>
           </div>
         </article>
 
-        {/* Ad/Promo (Asymmetric Layout element) */}
-        <aside className="col-span-2 hidden xl:block">
-          <div className="p-4 border border-primary-fixed-dim/20 bg-primary-fixed-dim/5 sticky top-32 text-left">
-            <p className="font-label-mono text-[10px] text-primary-fixed-dim mb-3 tracking-[0.2em]">SPONSORED</p>
-            <h4 className="font-headline-md text-xs mb-3">The Complete TS Architect Course</h4>
-            <p className="text-[11px] text-on-surface-variant mb-4 leading-relaxed">
-              Level up from senior to architect with our intensive 12-week program.
-            </p>
-            <button className="w-full py-2 bg-secondary text-black font-bold text-xs uppercase tracking-widest hover:bg-secondary-container transition-colors cursor-pointer">
+        {/* Minimal Sponsored Banner inside centered flow (replacing brutalist sidebar) */}
+        <div className="mt-12 p-6 border border-outline-variant/60 rounded bg-surface-container-low text-left">
+          <p className="font-label-mono text-[10px] text-primary-fixed-dim mb-2 tracking-[0.2em] font-semibold">SPONSORED</p>
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h4 className="font-sans font-bold text-sm text-on-surface">The Complete TS Architect Course</h4>
+              <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                Level up from senior to architect with our intensive 12-week program.
+              </p>
+            </div>
+            <button className="px-4 py-2 bg-secondary text-black font-bold text-xs uppercase tracking-wider hover:bg-secondary-container transition-colors cursor-pointer whitespace-nowrap">
               Enroll Now
             </button>
           </div>
-        </aside>
-      </div>
+        </div>
 
-      {/* Author Bio Card */}
-      <section className="max-w-[1440px] mx-auto px-6 md:px-16 mb-12">
-        <div className="grid grid-cols-12 border border-outline-variant bg-surface-container-low">
-          <div className="col-span-12 md:col-span-4 lg:col-span-3 border-r border-outline-variant flex items-center justify-center p-8">
+        {/* Author Bio Section */}
+        <section className="mt-16 py-10 border-t border-outline-variant/60">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
             <img
-              className="w-36 h-36 object-cover rounded-none grayscale border-2 border-outline-variant p-1"
+              className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-full border border-outline-variant/60"
               alt={`Portrait of ${authorName}`}
               src={authorImage}
             />
-          </div>
-          <div className="col-span-12 md:col-span-8 lg:col-span-9 p-8 flex flex-col justify-center text-left">
-            <span className="font-label-mono text-xs text-primary-fixed-dim mb-1">ABOUT THE AUTHOR</span>
-            <h3 className="font-headline-md text-xl mb-3">{authorName}</h3>
-            <p className="font-body-md text-xs md:text-sm text-on-surface-variant max-w-2xl mb-6 leading-relaxed">
-              {authorBio}
-            </p>
-            <div className="flex gap-6">
-              {authorTwitter && (
-                <a className="text-on-surface-variant hover:text-primary-fixed-dim transition-colors flex items-center gap-2 font-label-mono text-xs" href={`https://twitter.com/${authorTwitter}`}>
-                  TWITTER ({authorTwitter.toUpperCase()})
+            <div className="flex-grow text-center sm:text-left">
+              <span className="font-sans text-xs font-semibold text-primary-fixed-dim tracking-wider uppercase block mb-1">Written By</span>
+              <h3 className="font-sans font-bold text-lg mb-2 text-on-surface">{authorName}</h3>
+              <p className="font-serif-medium text-sm md:text-[15px] text-on-surface-variant leading-relaxed max-w-xl mb-4">
+                {authorBio}
+              </p>
+              <div className="flex justify-center sm:justify-start gap-4 text-xs font-sans font-medium">
+                {authorTwitter && (
+                  <a className="text-on-surface-variant hover:text-primary-fixed-dim transition-colors" href={`https://twitter.com/${authorTwitter}`}>
+                    Twitter
+                  </a>
+                )}
+                <a className="text-on-surface-variant hover:text-primary-fixed-dim transition-colors" href="#">
+                  GitHub
                 </a>
-              )}
-              <a className="text-on-surface-variant hover:text-primary-fixed-dim transition-colors flex items-center gap-2 font-label-mono text-xs" href="#">
-                GITHUB
-              </a>
-              <a className="text-on-surface-variant hover:text-primary-fixed-dim transition-colors flex items-center gap-2 font-label-mono text-xs" href="#">
-                PORTFOLIO
-              </a>
+                <a className="text-on-surface-variant hover:text-primary-fixed-dim transition-colors" href="#">
+                  Portfolio
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
+    </div>
 
-      {/* Related Articles */}
-      <section className="max-w-[1440px] mx-auto px-6 md:px-16 py-12 border-t border-outline-variant">
-        <div className="flex justify-between items-end mb-10 text-left">
-          <div>
-            <h2 className="font-headline-lg text-xl md:text-2xl tracking-tighter mb-2">Continue Reading</h2>
-            <p className="text-on-surface-variant font-body-lg text-xs md:text-sm">Selected technical deep-dives for the expert developer.</p>
+      {/* Related Articles Section (Wide Layout below reading core) */}
+      <section className="border-t border-outline-variant/60 bg-surface-container-lowest py-16 w-full mt-12">
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 text-left gap-4">
+            <div>
+              <h2 className="font-sans font-bold text-xl md:text-2xl tracking-tight text-on-surface mb-2">More from Tech Edition</h2>
+              <p className="text-on-surface-variant text-sm font-sans">Selected technical deep-dives for the expert developer.</p>
+            </div>
+            <Link href="/articles" className="font-label-mono text-xs px-5 py-2.5 border border-outline-variant hover:bg-primary-fixed-dim hover:text-black transition-all">
+              VIEW ALL ARTICLES
+            </Link>
           </div>
-          <Link href="/articles" className="hidden md:block font-label-mono text-xs px-6 py-3 border border-outline-variant hover:bg-primary-fixed-dim hover:text-black transition-all">
-            VIEW ALL ARTICLES
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-          {relatedArticles.map((art) => {
-            const relatedTitle = art.title;
-            const relatedCategory = art.categories?.[0] ? art.categories[0].title : art.category || "General";
-            const relatedSlug = art.slug || "mastering-advanced-template-literal-types";
-            const relatedImg = art.mainImage ? urlForImage(art.mainImage).url() : art.image;
-            const relatedDesc = art.excerpt || art.desc;
-            const relatedReadTime = art.readTime ? `${art.readTime} min read` : art.readTimeVal || "10 min read";
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {relatedArticles.map((art) => {
+              const relatedTitle = art.title;
+              const relatedCategory = art.categories?.[0] ? art.categories[0].title : art.category || "General";
+              const relatedSlug = art.slug || "mastering-advanced-template-literal-types";
+              const relatedImg = art.mainImage ? urlForImage(art.mainImage).url() : art.image;
+              const relatedDesc = art.excerpt || art.desc;
+              const relatedReadTime = art.readTime ? `${art.readTime} min read` : art.readTimeVal || "10 min read";
 
-            return (
-              <Link 
-                key={relatedTitle} 
-                href={`/articles/${relatedSlug}`}
-                className="group border border-outline-variant hover:border-primary-fixed-dim transition-all flex flex-col h-full hover:no-underline"
-              >
-                <div className="aspect-video overflow-hidden border-b border-outline-variant p-2">
-                  <img
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
-                    alt={relatedTitle}
-                    src={relatedImg}
-                  />
-                </div>
-                <div className="p-8 flex flex-col flex-grow text-left">
-                  <span className="font-label-mono text-[10px] text-primary-fixed-dim mb-4 tracking-widest uppercase">{relatedCategory}</span>
-                  <h3 className="font-headline-md text-lg md:text-xl mb-6 group-hover:text-primary-fixed-dim transition-colors">
-                    {relatedTitle}
-                  </h3>
-                  <p className="text-on-surface-variant text-xs md:text-sm mb-8 line-clamp-3 leading-relaxed">
-                    {relatedDesc}
-                  </p>
-                  <div className="mt-auto pt-6 border-t border-outline-variant flex justify-between items-center">
-                    <span className="font-label-mono text-[10px] uppercase">{relatedReadTime}</span>
-                    <span className="material-symbols-outlined text-primary-fixed-dim group-hover:translate-x-2 transition-transform">
-                      arrow_forward
-                    </span>
+              return (
+                <Link 
+                  key={relatedTitle} 
+                  href={`/articles/${relatedSlug}`}
+                  className="group flex flex-col h-full hover:no-underline text-left bg-background border border-outline-variant/50 hover:border-primary-fixed-dim/70 transition-all rounded overflow-hidden"
+                >
+                  <div className="aspect-video overflow-hidden border-b border-outline-variant/30 p-1 bg-surface-container-low">
+                    <img
+                      className="w-full h-full object-cover transition-all duration-500"
+                      alt={relatedTitle}
+                      src={relatedImg}
+                    />
                   </div>
-                </div>
-              </Link>
-            );
-          })}
+                  <div className="p-6 flex flex-col flex-grow">
+                    <span className="font-sans text-[10px] text-primary-fixed-dim mb-3 tracking-widest uppercase font-semibold">{relatedCategory}</span>
+                    <h3 className="font-sans font-bold text-base md:text-lg mb-4 group-hover:text-primary-fixed-dim transition-colors line-clamp-2">
+                      {relatedTitle}
+                    </h3>
+                    <p className="text-on-surface-variant text-xs mb-6 line-clamp-3 leading-relaxed font-serif-medium">
+                      {relatedDesc}
+                    </p>
+                    <div className="mt-auto pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+                      <span className="font-label-mono text-[10px] uppercase text-on-surface-variant">{relatedReadTime}</span>
+                      <span className="material-symbols-outlined text-primary-fixed-dim group-hover:translate-x-1.5 transition-transform text-sm">
+                        arrow_forward
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
     </main>
